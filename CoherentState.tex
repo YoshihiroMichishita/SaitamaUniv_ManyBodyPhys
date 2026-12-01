@@ -844,8 +844,8 @@ $f(\omega)\mathrm{Tr}[J^\mu G^R J^\nu G^A]$の境界項が消えることを用�
 一粒子添字を$\alpha=(k,m)$に対応させて$\psi_{km}$と書く。
 周期状態$\ket{u_m(k)}$とエネルギーを
 \begin{align}
-  H(k)\ket{u_m(k)}&=\varepsilon_m(k)\ket{u_m(k)},\\
-  K(k)\ket{u_m(k)}&=\xi_m(k)\ket{u_m(k)},
+  \hat{H}(k)\ket{u_m(k)}&=\varepsilon_m(k)\ket{u_m(k)},\\
+  \hat{K}(k)\ket{u_m(k)}&=\xi_m(k)\ket{u_m(k)},
   \qquad \xi_m(k)=\varepsilon_m(k)-\mu
 \end{align}
 とする。$H(k)$は前に導入した固定した軌道基底でのBloch Hamiltonianであり、
@@ -855,13 +855,12 @@ $\ket{u_m(k)}$はその固有状態である。
   J^\mu_{(k,m),(k',n)}
    &=\delta_{kk'}J^\mu_{mn}(k),\\
   J^\mu_{mn}(k)
-   &=q\bra{u_m(k)}\partial_{k_\mu}H(k)\ket{u_n(k)}
+   &=q\bra{u_m(k)}\partial_{k_\mu}\hat{H}(k)\ket{u_n(k)}
 \end{align}
 と書ける。以下では簡単のため$\partial_\mu=\partial_{k_\mu}$と略記する。
-$\mu$は微分の添字として用いる場合には空間方向を表す。
 
-波数とバンドによらない幅$\eta>0$を導入すると、
-グリーン関数とスペクトル関数はこの基底で対角になり、
+波数とバンドによらない散逸$\eta>0$を導入し\footnote{授業では触れていないが、自己エネルギーを近似して導入したものだと思って良い。}、遅延/先進グリーン関数の分母の$\pm i0$の代わりに$\pm i\eta$とすると、
+グリーン関数とスペクトル関数はbloch Hamiltonianと同じ固有ベクトルを持つので、
 \begin{align}
   G^{R/A}_{(k,m),(k',n)}(\omega)
    &=\delta_{kk'}\delta_{mn}G_m^{R/A}(k,\omega),\\
@@ -870,26 +869,24 @@ $\mu$は微分の添字として用いる場合には空間方向を表す。
    &=\frac{G_m^A-G_m^R}{2\pi i}
      =\frac{\eta}{\pi[(\omega-\xi_m(k))^2+\eta^2]}
 \end{align}
-となる。$\Omega\rightarrow0$は$\eta$を有限に保って既に取ってある。
+と書ける。$\Omega\rightarrow0$は$\eta$を有限に保って既に取ってある。
 この後のclean limitは、有限温度$T>0$とバンド間隔を保ったまま
 $\eta\rightarrow0$とする極限である。
 
-$P_{mn}^{\mu\nu}(k)=J^\mu_{mn}(k)J^\nu_{nm}(k)$とおくと、
+%$P_{mn}^{\mu\nu}(k)=J^\mu_{mn}(k)J^\nu_{nm}(k)$とおくと、
 式(\ref{dc_conductivity_final})のトレースを展開して
 \begin{align}
   \sigma_{\mathrm{DC}}^{\mu\nu}
-   =\sum_{k,m,n}\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
+   =\sum_{k,m,n}J^\mu_{mn}(k)J^\nu_{nm}(k)\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
      \Bigl\{&
      [-\partial_\omega f]\,
-       \mathrm{Re}[P_{mn}^{\mu\nu}G_n^R G_m^A]\nonumber\\
-       &-2f\,\mathrm{Re}
-        [P_{mn}^{\mu\nu}(\partial_\omega G_n^R)G_m^R]\Bigr\}.
+       \mathrm{Re}[G_n^R G_m^A]-2f\,\mathrm{Re}
+        [(\partial_\omega G_n^R)G_m^R]\Bigr\}.
        \label{geometry_band_dc}
 \end{align}
 ここで右辺の$k,\omega$の依存性は略記した。
 $m=n$がバンド内の寄与、$m\ne n$がバンド間の寄与である。
-また電流演算子のHermite性から
-$P_{mn}^{\nu\mu}=(P_{mn}^{\mu\nu})^*$が成立する。
+また電流演算子のHermite性から$J^{\mu*}_{mn} = (\bra{u_m(k)}J^{\mu}\ket{u_n(k)})^{\dagger} = J^{\mu}_{nm}$が成立する。
 
 \subsubsection{対称成分とバンド内のDrude伝導}
 DC伝導度を空間添字の対称成分と反対称成分に分け、
@@ -922,15 +919,13 @@ $f$を含む項を$\omega$について部分積分すると
        \mathrm{Tr}[J^\mu(G^R-G^A)J^\nu(G^R-G^A)]\nonumber\\
    &=\pi\int_{-\infty}^{\infty}d\omega\,[-\partial_\omega f]\,
        \mathrm{Tr}[J^\mu A(\omega)J^\nu A(\omega)]\nonumber\\
-   &=\pi\sum_{k,m,n}\mathrm{Re}\,P_{mn}^{\mu\nu}(k)
+   &=\pi\sum_{k,m,n}\mathrm{Re}[J^\mu_{mn}(k)J^\nu_{nm}(k)](k)
        \int_{-\infty}^{\infty}d\omega\,[-\partial_\omega f]\,
             A_m(k,\omega)A_n(k,\omega).
        \label{geometry_symmetric_dc}
 \end{align}
-二行目では$G^A=(G^R)^\dagger$も用いた。
-最後の行の実部は、$m,n$を入れ替えた項を合わせることで得られる。
-特に$\mu=\nu$では$P_{mn}^{\mu\mu}=|J^\mu_{mn}|^2$なので、
-各項が非負であり、縦伝導度が非負であることも確認できる。
+二行目では$G^A=(G^R)^\dagger$も用いた。最後の行の実部は、$m,n$を入れ替えた項を合わせることで得られる。
+特に$\mu=\nu$では$|J^\mu_{mn}|^2$なので、各項が非負であり、縦伝導度$\sigma^{\mu\mu}$が非負であることも確認できる。(すなわち$q>0$とすると電場をかけた方向と逆に電流が流れることはない。)
 
 バンド内項の電流行列要素は、固有値方程式を微分することで
 \begin{align}
@@ -945,7 +940,7 @@ $f$を含む項を$\omega$について部分積分すると
 \end{align}
 ここで$A_m^2$の積分を計算すると、
 \begin{align}
-  \int_{-\infty}^{\infty}d\omega\,A_m(k,\omega)^2
+  \int_{-\infty}^{\infty}d\omega\,A^2_m(k,\omega)
    &=\frac{\eta^2}{\pi^2}\int_{-\infty}^{\infty}
         \frac{dx}{(x^2+\eta^2)^2}
      =\frac{1}{2\pi\eta}
@@ -991,7 +986,7 @@ $m\ne n$では
 \end{align}
 を導入すると、
 \begin{align}
-  P_{mn}^{\mu\nu}
+  J^{\mu}_{mn}J^{\nu}_{nm}
    &=q^2(\varepsilon_m-\varepsilon_n)^2Q_{mn}^{\mu\nu}.
    \label{geometry_current_product}
 \end{align}
@@ -1023,7 +1018,8 @@ Berry接続を$\mathcal A_m^\mu=i\braket{u_m}{\partial_\mu u_m}$とすると
              -\braket{\partial_\nu u_m}{\partial_\mu u_m}\Bigr)
      =\mathcal F_m^{\mu\nu}
 \end{align}
-となり、上の符号と一致する。
+となり、上の符号と一致する。\footnote{$\Bigl(\braket{\partial_\mu u_m}{u_m}\braket{u_m}{\partial_\nu u_m}
+             -\braket{\partial_\nu u_m}{u_m}\braket{u_m}{\partial_\mu u_m}\Bigr) = \mathcal A_m^\mu\mathcal A_m^\nu - \mathcal A_m^\nu\mathcal A_m^\mu=0$より、Berry曲率は$\mathcal F_m^{\mu\nu}=-2\,\mathrm{Im}\,Q_m^{\mu\nu}$と書ける。 }
 
 量子計量の意味も確認しておこう。
 近い波数の固有状態の重なりを展開すると、
@@ -1101,13 +1097,13 @@ $X^{\mu\nu}(\omega)=\mathrm{Tr}
 \begin{align}
   \sigma_{\mathrm{DC}}^{\mu\nu}
    =-2\sum_{k,m,n}\int_{-\infty}^{\infty}d\omega\,f(\omega)A_m\,
-        \mathrm{Im}[P_{mn}^{\mu\nu}\partial_\omega G_n^R].
+        \mathrm{Im}[J^{\mu}_{mn}J^{\nu}_{nm}\partial_\omega G_n^R].
 \end{align}
 $\mu,\nu$を入れ替えると$P_{mn}^{\mu\nu}$が複素共役になるので、
 反対称成分は
 \begin{align}
   \sigma_{\mathrm A}^{\mu\nu}
-   &=-2\sum_{k,m\ne n}\mathrm{Im}\,P_{mn}^{\mu\nu}
+   &=-2\sum_{k,m\ne n}\mathrm{Im}[J^{\mu}_{mn}J^{\nu}_{nm}]
       \int_{-\infty}^{\infty}d\omega\,f(\omega)A_m
           \,\mathrm{Re}[\partial_\omega G_n^R].
           \label{geometry_hall_finite_eta}
@@ -1135,7 +1131,7 @@ $A_m(\omega)\rightarrow\delta(\omega-\xi_m)$であり、
 これが内因性の異常Hall伝導度である。
 例えば$xy$成分では、$y$方向の電場に対する$x$方向の電流を表す。
 この寄与は$\eta$がゼロでも有限に残り、
-占有された状態のBerry曲率によって決まる。
+占有されたバンドののBerry曲率によって決まる。
 
 以上の波数和は前節と同じ規格化で書いた。
 体積$V$で割って電流密度に対する伝導度を定義する場合は、
