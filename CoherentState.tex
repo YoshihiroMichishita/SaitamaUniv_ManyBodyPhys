@@ -11,6 +11,7 @@
 \usepackage[dvipdfmx,hidelinks]{hyperref}
 \usepackage{pxjahyper}
 \usepackage{comment}
+\usepackage[legacycolonsymbols]{mathtools}
 \newcommand{\p}{\partial}
 \newcommand{\poi}[1]{\{ #1 \}}
 %\newcommand{\log}{\mathrm{log}}
@@ -158,13 +159,25 @@
   \prod_i \Bigl(\int d\bar{\eta}_i \int d\eta_i\Bigr) \exp[-\vec{\bar{\eta}}^T A \vec{\eta} + \vec{\bar{\eta}}^T\cdot\vec{\psi} + \vec{\bar{\psi}}^T\cdot\vec{\eta}] = \det(A)\exp[\vec{\bar{\psi}}^T A^{-1} \vec{\psi}]\nonumber\\
   \label{moment}
 \end{eqnarray}
-となる事を示せ。(左辺の形を見て、「分配関数やモーメント母関数を似てるな」と思った方は良い嗅覚をお持ちである。)\\
-よって式(\ref{moment})を用いて
-\begin{eqnarray}
-  \ev{\eta_i\bar{\eta}_j} &=& \left.\frac{\p}{\p\psi_j}\frac{\p}{\p\bar\psi_i}\right|_{\psi=0}\log\Bigl\{\prod_k \Bigl(\int d\bar{\eta}_k \int d\eta_k\Bigr) \exp\bigl[-\vec{\bar{\eta}}^T A \vec{\eta}+ \vec{\bar{\eta}}^T\cdot\vec{\psi} + \vec{\bar{\psi}}^T\cdot\vec{\eta}\bigr]\Bigr\}\nonumber\\
-   &=& (A^{-1})_{ij}\label{Grassmann_Green}
-\end{eqnarray}
+となる事を示せ。(左辺の形を見て、「分配関数やモーメント母関数を似てるな」と思った方は良い嗅覚をお持ちである。)
 \end{mdframed}
+式(\ref{moment})を用いて、２点相関関数(2次のキュムラント)は
+\begin{align}
+  &\left.\frac{\p}{\p\psi_j}\frac{\p}{\p\bar\psi_i}\right|_{\psi=0}\log\Bigl\{\prod_k \Bigl(\int d\bar{\eta}_k \int d\eta_k\Bigr) \exp\bigl[-\vec{\bar{\eta}}^T A \vec{\eta}+ \vec{\bar{\eta}}^T\cdot\vec{\psi} + \vec{\bar{\psi}}^T\cdot\vec{\eta}\bigr]\Bigr\}\nonumber\\
+  &=\frac{1}{\det(A)}\left.\frac{\p}{\p\psi_j}\right|_{\psi=0}\Bigl\{\prod_k \Bigl(\int d\bar{\eta}_k \int d\eta_k\Bigr)\eta_i\exp\bigl[\dots\bigr]\Bigr\}\nonumber\\
+  &=-\frac{1}{\det(A)}\Bigl\{\prod_k \Bigl(\int d\bar{\eta}_k \int d\eta_k\Bigr)\eta_i\left.\frac{\p}{\p\psi_j}\right|_{\psi=0}\exp\bigl[\dots\bigr]\Bigr\}\nonumber\\
+  &=\frac{1}{\det(A)}\Bigl\{\prod_k \Bigl(\int d\bar{\eta}_k \int d\eta_k\Bigr)\eta_i\bar\eta_j\exp\bigl[\dots\bigr]\Bigr\}\nonumber\\
+  &= \ev{\eta_i\bar{\eta}_j} = (A^{-1})_{ij}\label{Grassmann_Green}
+\end{align}
+さらにGrassmann数の高次の期待値は
+\begin{align}
+  &\ev{\eta_{i_1}\bar\eta_{j_1}\eta_{i_2}\bar\eta_{j_2}\dots\eta_{i_l}\bar\eta_{j_l}}\nonumber\\
+  &=\left.\prod_{n=1}^l\frac{\p}{\p\psi_{j_n}}\frac{\p}{\p\bar\psi_{i_n}}\right|_{\psi=0}\exp[\sum_{pq}\bar\psi_p A^{-1}_{pq} \psi_q]\\
+  &= \left.\prod_{n=1}^l\frac{\p}{\p\psi_{j_n}}\frac{\p}{\p\bar\psi_{i_n}}\right|_{\psi=0} \sum_{\sigma}\Bigl[\prod_{n=1}^l \bar\psi_{i_n}A^{-1}_{i_n \sigma(j_n)}\psi_{\sigma(j_n)} \Bigr]\\
+  &= \sum_{\sigma}\mathrm{sgn}(\sigma)\left.\prod_{n=1}^l\frac{\p}{\p\psi_{\sigma(j_n)}}\frac{\p}{\p\bar\psi_{i_n}}\right|_{\psi=0} \Bigl[\prod_{n=1}^l \bar\psi_{i_n}A^{-1}_{i_n \sigma(j_n)}\psi_{\sigma(j_n)} \Bigr]\\
+  &=\sum_{\sigma}\mathrm{sgn}(\sigma)\prod_{n=1}^lA^{-1}_{i_n \sigma(j_n)} = \sum_{\sigma}\mathrm{sgn}(\sigma)\prod_{n=1}^l\ev{\eta_{i_n}\bar\eta_{\sigma(j_n)}}\label{BdD}
+\end{align}
+のように２点相関関数の期待値の積(Aの逆行列の部分行列のdet)になる。2行目への式変形の際に有限の寄与を持つ項のみを残した。物性理論の文脈においては、Bloch--De Dominicisの定理と呼ばれる。
 
 \section{分配関数の経路積分表示}
 
@@ -195,12 +208,13 @@ $\hat K$を正規順序に並べ、その生成・消滅演算子をそれぞれ
 $\bar\psi,\psi$に置き換えたものを$K(\bar\psi,\psi)$とすると、
 \begin{align}
   Z &= \int d(\bar\psi_0,\psi_0) e^{-\bar\psi_0\cdot\psi_0} \bra{\zeta\psi_0}e^{-\beta\hat K}\ket{\psi_0} \\
-  &= \prod_{i=0}^{N-1}\Bigl(\int d(\bar\psi_i,\psi_i) e^{-\bar\psi_i\cdot\psi_i}\Bigr)\bra{\zeta\psi_0}e^{-\tau\hat{K}}\ket{\psi_{N-1}}\dots\bra{\psi_1}e^{-\tau\hat{K}}\ket{\psi_0}
+  &= \prod_{i=0}^{N-1}\Bigl(\int d(\bar\psi_i,\psi_i) e^{-\bar\psi_i\cdot\psi_i}\Bigr)\bra{\zeta\psi_0}e^{-\Delta\tau\hat{K}}\ket{\psi_{N-1}}\dots\bra{\psi_1}e^{-\Delta\tau\hat{K}}\ket{\psi_0}
 \end{align}
 \begin{align}
   \bra{\psi_{j+1}}e^{-\Delta\tau\hat K}\ket{\psi_j}
-  =\exp\Bigl[\bar\psi_{j+1}\cdot\psi_j-\Delta\tau K(\bar\psi_{j+1},\psi_j)\Bigr].
+  =\exp\Bigl[\bar\psi_{j+1}\cdot\psi_j-\Delta\tau K(\bar\psi_{j+1},\psi_j)\Bigr].\label{app_tau}
 \end{align}
+式(\ref{app_tau})はbosonの場合$\mathcal{O}(\Delta\tau^2)$を無視した近似となる。
 便宜上$\phi_N = \zeta\psi_0$とし、各完全性のガウス因子を取り込むと、
 \begin{align}
   Z &= \prod_{i=0}^{N-1}\Bigl(\int d(\bar\psi_i,\psi_i) \exp\Bigl[-\Delta\tau\Bigl\{-\frac{\bar{\psi}_{i+1}-\bar{\psi}_i}{\Delta\tau}\psi_i + K(\bar{\psi}_{i+1}, \psi_i) \Bigr\}\Bigr]\Bigr)
@@ -259,7 +273,7 @@ $K(\bar\psi, \psi) = \sum_a \xi_a \bar\psi_a\psi_a$であり、作用は
 この後に出てくるグリーン関数や解析接続の概念の良い例になるので、練習問題として、粒子数期待値を分配関数から計算してみよう。
 index $a$の粒子数期待値は、便宜上化学ポテンシャルをindex $a$に依存する形で$\mu_a$と書き、
 \begin{align}
-  \ev{n_a} &= -\frac{1}{\beta}\left.\frac{\p}{\p\mu_a}\right|_{\mu_a=\mu}\mathrm{ln}Z[\beta, \{\mu_a\}] \\
+  \ev{n_a} &= \frac{1}{\beta}\left.\frac{\p}{\p\mu_a}\right|_{\mu_a=\mu}\mathrm{ln}Z[\beta, \{\mu_a\}] \\
   &= \prod_n\Bigl(\int\mathcal D[\bar\psi,\psi]\Bigr)\Bigl[\frac{1}{\beta}\int_0^\beta d\tau \bar\psi_a(\tau+\Delta\tau)\psi_a(\tau) e^{-S[\bar\psi, \psi]}\Bigr]/Z\\
   &= \frac{1}{\beta}\int_0^\beta d\tau\ev{\bar\psi_a(\tau+\Delta\tau)\psi_a(\tau)} = \ev{\bar\psi_a(\tau+\Delta\tau)\psi_a(\tau)}\\
   &= \frac{1}{\beta}\sum_n \ev{\bar{\psi}_{n,a}\psi_{n,a}}e^{i\omega_n\Delta\tau} = -\frac{\zeta}{\beta}\sum_n\Bigl(\frac{e^{i\omega_n\Delta\tau}}{i\omega_n - Ke^{i\omega_n\Delta\tau}}\Bigr)_{aa}\label{Matsubara_nev}
@@ -267,7 +281,7 @@ index $a$の粒子数期待値は、便宜上化学ポテンシャルをindex $a
 最後の等式について少し説明を追記する。もしも系がボゾンから構成されていれば、
 %式(\ref{tauGreen})から式(\ref{Matsubara_nev})について少し説明を追記する。もしも系がボゾンから構成されていれば、
 \begin{align}
-  \ev{\bar\psi_{n,a}\psi_{n,a}} &= \prod_m(\int \mathcal{D}[\bar\psi_m, \psi_m]) \bar\psi_{n,a}\psi_{n,a} \exp[-\sum_m\bar\psi_m\cdot(-i\omega_m + \tilde{K}\cdot\psi_m]/\Xi\\
+  \ev{\bar\psi_{n,a}\psi_{n,a}} &= \prod_m(\int \mathcal{D}[\bar\psi_m, \psi_m]) \bar\psi_{n,a}\psi_{n,a} \exp[-\sum_m\bar\psi_m\cdot(-i\omega_m + \tilde{K})\cdot\psi_m]/\Xi\label{matsubara_path}\\
   &= -\frac{\p}{\p \tilde{K}_{aa}}\mathrm{ln}\Bigl[\int\mathcal{D}[\bar\psi_n, \psi_n]\exp[-\bar\psi_n\cdot(-i\omega_n + \tilde{K})\cdot\psi_n]\Bigr]\\
   &=-\frac{\p}{\p \tilde{K}_{aa}}\mathrm{ln}\Bigl[\det(-i\omega_n + \tilde{K})^{-\zeta}\Bigr]\\
   &= \Bigl((-i\omega_n + \tilde{K})^{-1}\Bigr)_{aa} = -\zeta\Bigl((i\omega_n - \tilde{K})^{-1}\Bigr)_{aa}\\
@@ -373,7 +387,7 @@ $\ln Z[F]$を変分すると
 のように$\tau$依存性を導入したので、一貫性を持つためには、外場の虚時間依存性も同様にして入るべきである。すなわち、
 \begin{align}
   e^{-\bar\psi_i\cdot\psi_i}\bra{\psi_{i+1}}e^{-\Delta\tau \bigl(\hat{K}+\hat{X}F_i \bigr) }\ket{\psi_i} &= e^{-\bar\psi_i\cdot\psi_i}\bra{\psi_{i+1}}e^{-\Delta\tau \bigl(K(\bar\psi_{i+1}, \psi_i)+ X(\bar\psi_{i+1}, \psi_i)F_i\bigr)}\ket{\psi_i}\nonumber\\
-  &\rightarrow \exp[-\Delta\tau\bigl(\bar\psi(\tau)\frac{\p}{\p\tau}\psi(\tau)+K(\tau) + X(\tau)F(\tau)\bigr)]
+  &\rightarrow \exp[-\Delta\tau\bigl(\bar\psi(\tau)\frac{\p}{\p\tau}\psi(\tau)+K(\tau) + F(\tau)X(\tau)\bigr)]
 \end{align}
 これが時間の大きい順に左から並んでいる状態を積分の形で表しているのが経路積分形式であった。故に、もしも$\tau > \tau'$であれば、
 \begin{align}
@@ -398,15 +412,17 @@ $\ln Z[F]$を変分すると
 \begin{align}
   \ev{X(\tau)X'(\tau')}_0
   &=\frac{1}{Z_0}\mathrm{Tr}\Bigl[
-     e^{-(\beta-\tau)\hat K}\hat X'
+     e^{-(\beta-\tau)\hat K}\hat X
      e^{-(\tau-\tau')\hat K}\hat X' e^{-\tau'\hat K}\Bigr]\\
   &=\frac{1}{Z_0}\mathrm{Tr}\Bigl[
      e^{-\beta\hat K}\hat X(\tau-\tau')\hat X'\Bigr] = \ev{X(\tau-\tau')X'(0)}_0,\label{tau_trace}\\
+  &= \frac{1}{Z_0}\mathrm{Tr}\Bigl[e^{-(\tau-\tau')\hat K}\hat X' e^{(\beta-\tau+\tau')\hat K}\hat{X}\Bigr]\\
+  & = \frac{1}{Z_0}\mathrm{Tr}\Bigl[e^{-\beta\hat K}\hat X' e^{(\beta-\tau+\tau')\hat K}\hat{X}e^{-(\beta-\tau+\tau')\hat K}\Bigr]= \ev{X(0)X'(\beta-(\tau-\tau'))}_0\\
   \hat X(\tau)&=e^{\tau\hat K}\hat X e^{-\tau\hat K}.
 \end{align}
 最後の式ではトレースの巡回性を用いた。したがって平衡状態では、相関関数は虚時間の差だけに依存する。(虚時間の並進対称性がある。)
-以降の視認性のために、観測する演算子を$\hat{X} \rightarrow \hat A$、外場と結合する演算子を$\hat{X'} \rightarrow \hat B$とする。トレースの形にすると、応答関数の形がわかりやすい。というのも、トレースの巡回性から $<0\tau<\beta$として
-$\ev{\hat A(\tau)\hat B}_0 = \zeta_A \ev{\hat A(\tau-\beta)\hat B}_0 = \zeta_A \ev{\hat B\hat A(\tau-\beta)}_0$となるので、
+以降の視認性のために、観測する演算子を$\hat{X} \rightarrow \hat A$、外場と結合する演算子を$\hat{X'} \rightarrow \hat B$とする。トレースの形にすると、応答関数の形がわかりやすい。というのも、トレースの巡回性から $0<\tau<\beta$として
+$\ev{\hat A(\tau)\hat B}_0 = \ev{\hat B\hat A(\tau-\beta)}_0$となるので、
 $\chi_{AB}(\tau-\beta)=\zeta_X\chi_{AB}(\tau) \quad (0<\tau<\beta)$となり、式(\ref{tau_order})が導かれる。
 よって$0\leq\tau<\beta$について$\zeta_X=+1$なら周期的、$\zeta_X=-1$なら反周期的である。
 
@@ -517,9 +533,7 @@ $t<0$では上半平面に閉じる。
 遅延応答関数は上半平面から実軸に近づけた境界値である。
 したがって虚時間の相関関数を計算したあと、
 $i\omega_n\longrightarrow\omega+i0^+$と解析接続することで遅延応答関数が求まる。
-ただし、先に求めたボゾン型の$\omega_n=0$にだけ現れる等エネルギー項は、
-虚時間に依存しない静的な寄与である。遅延応答関数では、
-この項の係数$p_m-p_\ell$がゼロになる。
+%ただし、先に求めたボゾン型の$\omega_n=0$にだけ現れる等エネルギー項は、虚時間に依存しない静的な寄与である。遅延応答関数では、この項の係数$p_m-p_\ell$がゼロになる。
 
 \section{電場応答と量子幾何}
 \subsection{velocity gaugeとlength gauge}
@@ -612,11 +626,11 @@ Hamiltonianの表現も見ておこう。すなわち、
 が成立する。
 ただ実用上用いる際は、tight-binding模型で有効模型に落とした後のBloch Hamiltonianからどのように構成するか、という事が問題になってくる。すなわち、$H_{mn}(k)$は分かっているが、そこから$\bra{u_{mk}}\hat{H}(k-qA(t))\ket{u_{nk}}$をどのように計算するかと言うことになる。特にベクトルポテンシャルについて摂動論を行う場合、電流演算子$\hat{J}$を
 \begin{align}
-  \hat{J^{\alpha}} = \left.\frac{\p \hat{H(k-qA)}}{\p A_\alpha}\right|_{A=0} = q\frac{\p \hat{H(k)}}{\p k_\alpha} 
+  \hat{J^{\alpha}} = -\left.\frac{\p \hat{H(k-qA)}}{\p A_\alpha}\right|_{A=0} = q\frac{\p \hat{H(k)}}{\p k_\alpha} 
 \end{align}
 と定義するが、この$\bra{u_{mk}}\hat{J}_{\alpha}\ket{u_{nk}}$は一般には$H_{mn}(k)$から計算できない。というのも例えば
 \begin{align}
-  q\frac{\p H_{nm}(k)}{\p k_\alpha} &=   q\frac{\p}{\p k_\alpha}\bra{u_{mk}}\hat{H}(k)\ket{u_{nk}}\\
+  q\frac{\p H_{mn}(k)}{\p k_\alpha} &=   q\frac{\p}{\p k_\alpha}\bra{u_{mk}}\hat{H}(k)\ket{u_{nk}}\\
   &= q\Bigl(\bra{u_{mk}}\frac{\p \hat{H(k)}}{\p k_\alpha}\ket{u_{nk}} + \bra{\frac{\p}{\p k_\alpha}u_{mk}}\hat{H}(k)\ket{u_{nk}}+ \bra{u_{mk}}\hat{H}(k)\ket{\frac{\p}{\p k_\alpha}u_{nk}}\Bigr)
 \end{align}
 となり第2, 3項がわからない訳である。そこで仮定として$\ket{w_{\alpha}(R)} = \sum_nU_{\alpha n}\ket{w_n(R)}$が$\hat{r}$の固有状態であるとして、その固有値を$R+d_\alpha$とする。ここで直感的に$R$はユニットセルの中心, $d_\alpha$は状態$\alpha$の分布の中心のユニットセル内での$R$からのズレとして捉える事が出来る。ここから
@@ -632,7 +646,501 @@ Hamiltonianの表現も見ておこう。すなわち、
 となり、取り扱いが楽になる。このベクトルポテンシャルの入れ方(取り扱い方)をPeieris位相と呼ぶ。
 
 \subsection{練習問題：伝導度}
+さてこれまでの結果を総動員して伝導度を計算してみよう。電流演算子$\hat{J}^{\mu}$と$\hat{J}^{\mu\nu}$は、
+\begin{align}
+  \hat{J}^{\mu}(t) \coloneqq q\frac{\hat{p}}{m} = -\left.\frac{\p\hat{H}}{\p A_{\mu}(t)}\right|_{A = 0}, \quad \hat{J}^{\mu\nu}(t) \coloneqq \left.\frac{\p^2\hat{H}}{\p A_{\mu}(t)\p A_\nu(t)}\right|_{A = 0}
+\end{align}
+であり、平衡状態での電流期待値は
+\begin{align}
+  \ev{\hat{J}^{\mu}(\tau)}_0 &= \left.\frac{\delta}{\delta A_{\mu}(\tau)}\right|_{A=0}\ln Z[A]\\ 
+  &= \frac{1}{Z[0]}\int \mathcal{D}[\bar\psi,\psi] T_{\tau} \bar\psi(\tau)\cdot J^{\mu}\cdot\psi(\tau)\exp\Bigl[-S_0[\bar\psi, \psi]\Bigr]\\%\exp\Bigl[-\int_0^\beta d\tau (\bar\psi(\tau)\cdot\p_{\tau}\psi(\tau) + \bar\psi(\tau)\cdot K\cdot\psi(\tau))\Bigr]\\
+  &= \ev{T_{\tau} \bar\psi(\tau)\cdot J^{\mu}\cdot\psi(\tau)}_0= -J^{\mu}_{\alpha\beta}\ev{T_\tau\psi_\beta(\tau)\bar\psi_{\alpha}(\tau)}=0\label{eq_current}
+\end{align}
+である。ここからは記号のindexが増えてくるのでEinsteinの縮約記法を用いる(すなわち同じindexが出てきたら$\sum$が略記されているものとする)。ベクトルポテンシャルについての電流の線形応答の虚時間の応答関数は
+\begin{align}
+  \ev{\hat{J}^{\mu}(\tau)}_{A} &= \ev{\hat{J}^{\mu}(\tau)}_0 + \int d\tau' A_{\nu}(\tau')\left.\frac{\delta}{\delta A_\nu(\tau')}\right|_{A=0}\ev{\hat{J}^{\mu}(\tau)}_{A}\nonumber\\
+  &=\int d\tau' K^{\mu\nu}(\tau, \tau') A_{\nu}(\tau')
+\end{align}
+\begin{align}
+  &K^{\mu\nu}(\tau, \tau')\nonumber\\
+  &= \left.\frac{\delta}{\delta A_{\mu}(\tau)}\frac{\delta}{\delta A_{\nu}(\tau')}\right|_{A=0}\ln Z[A]\nonumber\\
+  &= -\ev{T_{\tau} \bar\psi(\tau)\cdot J^{\mu\nu}\cdot\psi(\tau)}_0\delta(\tau-\tau') +\ev{T_{\tau} \bar\psi(\tau)\cdot J^{\mu}\cdot\psi(\tau)\bar\psi(\tau')\cdot J^{\nu}\cdot\psi(\tau')}_0\nonumber\\
+  &= J^{\mu\nu}_{\alpha\beta}\ev{T_\tau\psi_{\beta}(\tau)\bar\psi_{\alpha}(\tau)}_0\delta(\tau-\tau')\nonumber\\
+  & \quad + \Bigl(J^{\mu}_{\alpha\beta}\ev{T_\tau\psi_{\beta}(\tau)\bar\psi_{\alpha}(\tau)}_0\Bigr)\Bigl(J^{\nu}_{\gamma\delta}\ev{T_\tau\psi_{\delta}(\tau')\bar\psi_{\gamma}(\tau')}_0\Bigr)\nonumber\\
+  & \quad - J^{\mu}_{\alpha\beta}\ev{T_\tau\psi_{\beta}(\tau)\bar\psi_{\gamma}(\tau')}_0J^{\nu}_{\gamma\delta}\ev{T_\tau\psi_{\delta}(\tau')\bar\psi_{\alpha}(\tau)}_0\label{tau_eq1}\\
+  &= J^{\mu\nu}_{\alpha\beta}\ev{T_\tau\psi_{\beta}\bar\psi_{\alpha}}_0\delta(\tau-\tau')\nonumber\\
+  & \quad - J^{\mu}_{\alpha\beta}\ev{T_\tau\psi_{\beta}(\tau-\tau')\bar\psi_{\gamma}}_0J^{\nu}_{\gamma\delta}\ev{T_\tau\psi_{\delta}(\tau'-\tau)\bar\psi_{\alpha}}_0 = K^{\mu\nu}(\tau-\tau')\label{tau_eq2}
+\end{align}
+と計算できる
+3行目から式(\ref{tau_eq1})へは、Bloch--de Dominicisの定理を用い、さらに式(\ref{tau_eq2})への移行には平衡状態の電流期待値がゼロになる事(式(\ref{eq_current}))を用いた。
+ここで今後のために、虚時間グリーン関数
+\begin{align}
+  G_{\alpha\beta}(\tau) = -\ev{T_\tau \psi_\alpha(\tau) \bar\psi_\beta(0)}
+\end{align}
+を定義しておく。このFourier変換したものは
+\begin{align}
+  G_{\alpha\beta}(i\omega_n) &= \int d\tau e^{i\omega_n\tau} G_{\alpha\beta}(\tau) = -\sum_m \ev{\psi_{n;\alpha}\bar\psi_{m;\beta}} = -\ev{\psi_{n;\alpha}\bar\psi_{n;\beta}} = \Bigl(i\omega_n - K\Bigr)^{-1}\\
+  G_{\alpha\beta}(\tau) &= \frac{1}{\beta}\sum_n G(i\omega_n)e^{-i\omega_n\tau}
+\end{align}
+３つ目の等式について、式(\ref{matsubara_path})のexpの型に松原振動数の$n\neq m$を結ぶ項がない事を用いた。(すなわち$\ev{\psi_{n;\alpha}\bar\psi_{m;\beta}} = \delta_{nm}\ev{\psi_{n;\alpha}\bar\psi_{n;\beta}}$)
 
+応答関数をFourier変換すれば
+\begin{align}
+  \ev{\hat{J}^{\mu}(i\omega_n)}_{A} &= \int d\tau e^{i\omega_n\tau}\ev{\hat{J}^{\mu}(\tau)}_{A} = \int d\tau e^{i\omega_n\tau} \int d\tau' K^{\mu\nu}(\tau-\tau') A_{\nu}(\tau')\\
+  &=\int d\tau e^{i\omega_n\tau} \int d\tau' K^{\mu\nu}(\tau-\tau') \frac{1}{\beta}\sum_m A_{\nu}(i\omega_m)e^{-i\omega_m\tau'}\\
+  &= \sum_m \int d\tau \int d\tau' e^{i\omega_n\tau}e^{-i\omega_m\tau'} K^{\mu\nu}(\tau-\tau') A_\nu(i\omega_m)
+\end{align}
+\begin{align}
+  &K^{\mu\nu}(i\omega_n, i\omega_m) \nonumber\\
+  &= \frac{1}{\beta}\int d\tau \int d\tau' e^{i(\omega_n-\omega_m)\tau}e^{i\omega_m(\tau-\tau')} K^{\mu\nu}(\tau-\tau')= \delta_{nm}\int d\tilde{\tau}e^{i\omega_m\tilde{\tau}} K^{\mu\nu}(\tilde{\tau}) \nonumber\\
+   &= -\frac{\delta_{nm}}{\beta}\Bigl[J^{\mu\nu}_{\alpha\beta}\sum_l G_{\beta\alpha}(i\omega_l)+ \frac{1}{\beta}\sum_{sl}J^{\mu}_{\alpha\beta}G_{\beta\gamma}(i\omega_s)J^{\nu}_{\gamma\delta}G_{\delta\alpha}(i\omega_l) \int d\tau e^{i(\omega_n-\omega_s+\omega_l)\tau}\Bigr]\nonumber\\
+   &= -\frac{\delta_{nm}}{\beta}\Bigl[J^{\mu\nu}_{\alpha\beta}\sum_l G_{\beta\alpha}(i\omega_l)+ J^{\mu}_{\alpha\beta}G_{\beta\gamma}(i\omega_l + i\omega_n)J^{\nu}_{\gamma\delta}G_{\delta\alpha}(i\omega_l)\Bigr]
+\end{align}
+さらに複素積分の経路を適切に定め、Fermi分布関数を用いると
+\begin{align}
+  &K^{\mu\nu}(i\omega_n, i\omega_m)\nonumber\\
+  &= \frac{\delta_{nm}}{2\pi i}\oint_{\gamma_0} dz \Bigl[J^{\mu\nu}_{\alpha\beta}G_{\beta\alpha}(z) + J^{\mu}_{\alpha\beta}G_{\beta\gamma}(z + i\omega_n)J^{\nu}_{\gamma\delta}G_{\delta\alpha}(z)\Bigr] f(z)\nonumber\\
+  &= -\frac{\delta_{nm}}{2\pi i}\Bigl[\bigr\{\oint_{\gamma_4}dz J^{\mu\nu}_{\alpha\beta}G_{\beta\alpha}(z) + (\oint_{\gamma_4}+\oint_{\gamma_5})dz J^{\mu}_{\alpha\beta}G_{\beta\gamma}(z + i\omega_n)J^{\nu}_{\gamma\delta}G_{\delta\alpha}(z)\bigl\}f(z)\Bigr]\label{conductivity_eq1}\\
+  &\simeq -\delta_{nm}\Bigl[\bigr\{\int_{-\infty}^{\infty} d\omega J^{\mu\nu}_{\alpha\beta}A_{\beta\alpha}(\omega) + \int_{-\infty}^{\infty} d\omega J^{\mu}_{\alpha\beta}G_{\beta\gamma}(\omega + i\omega_n)J^{\nu}_{\gamma\delta}A_{\delta\alpha}(\omega)\nonumber\\
+  & \quad \quad \quad \quad + \int_{-\infty}^{\infty} d\omega J^{\mu}_{\alpha\beta}A_{\beta\gamma}(\omega)J^{\nu}_{\gamma\delta}G_{\delta\alpha}(\omega-i\omega_n)\bigl\}f(\omega)\Bigr]\label{conductivity_eq2}
+\end{align}
+式(\ref{conductivity_eq1})から式(\ref{conductivity_eq2})には、$\beta\eta\ll1$として以下の等式・近似式を用いた。($\eta\rightarrow+0$の極限では厳密だが、実際の計算においては有限に取るので、近似になる。)
+\begin{align}
+  f(\omega + \frac{2\pi i}{\beta}) = f(\omega), \quad f(\omega+i\eta) \simeq f(\omega), \quad G(\omega \pm i\omega_n \pm' i\eta) \simeq G(\omega\pm i\omega_n) 
+\end{align}
+さて、虚時間応答関数の$i\omega_n$依存性を適切に抽出したので、ここから解析接続を行う。ベクトルポテンシャルについては$A(i\omega_m)\rightarrow A(\Omega)$\footnote{式中に出てくる$A_{\alpha\beta}(\omega)$はスペクトル関数であり、ベクトルポテンシャルではないので注意}とし、$i\omega_n \rightarrow \Omega+i0$とすると、
+\begin{align}
+  K^{\mu\nu}(\Omega, \Omega)\simeq & - \Bigl[\bigr\{\int_{-\infty}^{\infty} d\omega J^{\mu\nu}_{\alpha\beta}A_{\beta\alpha}(\omega) + \int_{-\infty}^{\infty} d\omega J^{\mu}_{\alpha\beta}G^R_{\beta\gamma}(\omega + \Omega)J^{\nu}_{\gamma\delta}A_{\delta\alpha}(\omega)\nonumber\\
+  & \quad \quad \quad + \int_{-\infty}^{\infty} d\omega J^{\mu}_{\alpha\beta}A_{\beta\gamma}(\omega)J^{\nu}_{\gamma\delta}G^A_{\delta\alpha}(\omega-\Omega)\bigl\}f(\omega)\Bigr]
+\end{align}
+また、電場に対する応答関数$\sigma^{\mu\nu}(\Omega, \Omega)$を求めたければ、$E(\Omega) = i\Omega A(\Omega)$より$\sigma^{\mu\nu}(\Omega, \Omega) = K^{\mu\nu}(\Omega, \Omega)/i\Omega$より
+\begin{align}
+  \sigma^{\mu\nu}(\Omega, \Omega)\simeq &-\frac{1}{i\Omega}\Bigl[\bigr\{\int_{-\infty}^{\infty} d\omega J^{\mu\nu}_{\alpha\beta}A_{\beta\alpha}(\omega) + \int_{-\infty}^{\infty} d\omega J^{\mu}_{\alpha\beta}G^R_{\beta\gamma}(\omega + \Omega)J^{\nu}_{\gamma\delta}A_{\delta\alpha}(\omega)\nonumber\\
+  & \quad \quad \quad + \int_{-\infty}^{\infty} d\omega J^{\mu}_{\alpha\beta}A_{\beta\gamma}(\omega)J^{\nu}_{\gamma\delta}G^A_{\delta\alpha}(\omega-\Omega)\bigl\}f(\omega)\Bigr]
+\end{align}
+
+\subsubsection{DC極限の電場伝導度}
+ここまでで求めた伝導度のDC極限$\Omega\rightarrow0$を考えよう。
+式を見やすくするために、これまでの一粒子添字の縮約を$\mathrm{Tr}$で書く。
+すなわち例えば$\mathrm{Tr}[J^\mu G^R J^\nu G^A]
+=J^\mu_{\alpha\beta}G^R_{\beta\gamma}
+ J^\nu_{\gamma\delta}G^A_{\delta\alpha}$であり、
+並進対称性のある系では波数和もこの$\mathrm{Tr}$に含む。
+スペクトル関数の行列表示
+\begin{align}
+  A(\omega)=\frac{G^A(\omega)-G^R(\omega)}{2\pi i}
+\end{align}
+を直前の伝導度に代入すると、
+\begin{align}
+  &\sigma^{\mu\nu}(\Omega,\Omega)\nonumber\\
+  &=-\frac{1}{\Omega}\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
+  f(\omega)\,\mathrm{Tr}\Bigl[J^{\mu\nu}(G^R(\omega)-G^A(\omega))+J^\mu G^R(\omega+\Omega)J^\nu(G^R(\omega)-G^A(\omega))\nonumber\\
+     & \qquad \qquad+J^\mu(G^R(\omega)-G^A(\omega))J^\nu G^A(\omega-\Omega)
+  \Bigr].
+  \label{dc_conductivity_start}
+\end{align}
+ここで$G^R$と$G^A$の積からなる項に注目すると、
+積分変数を$\omega\rightarrow\omega+\Omega$とずらすことで
+\begin{align}
+  &\int_{-\infty}^{\infty} d\omega\,f(\omega)\,\mathrm{Tr}\Bigl[
+      J^\mu G^R(\omega+\Omega)J^\nu G^A(\omega)
+      -J^\mu G^R(\omega)J^\nu G^A(\omega-\Omega)\Bigr]\nonumber\\
+  &=\int_{-\infty}^{\infty} d\omega\,[f(\omega)-f(\omega+\Omega)]\,
+      \mathrm{Tr}\Bigl[J^\mu G^R(\omega+\Omega)J^\nu G^A(\omega)\Bigr]
+\end{align}
+とまとめられる。したがって
+\begin{align}
+  G^{R/A}(\omega\pm\Omega)
+     &=G^{R/A}(\omega)\pm\Omega\partial_\omega G^{R/A}(\omega)
+        +\mathcal O(\Omega^2),\\
+  f(\omega+\Omega)-f(\omega)
+     &=\Omega\partial_\omega f(\omega)+\mathcal O(\Omega^2)
+\end{align}
+を用いると、以降$G^{R/A}=G^{R/A}(\omega)$として、式(\ref{dc_conductivity_start})は
+\begin{align}
+  \sigma^{\mu\nu}(\Omega,\Omega)
+   &=-\frac{1}{\Omega}\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
+       \Bigl[C_0^{\mu\nu}(\omega)+\Omega C_1^{\mu\nu}(\omega)\Bigr]
+       +\mathcal O(\Omega),\\
+  C_0^{\mu\nu}(\omega)
+   &=f(\omega)\,\mathrm{Tr}\Bigl[
+       J^{\mu\nu}(G^R(\omega)-G^A(\omega))
+       +J^\mu G^R J^\nu G^R-J^\mu G^A J^\nu G^A\Bigr],
+       \label{dc_constant_term}\\
+  C_1^{\mu\nu}(\omega)
+   &=(\partial_\omega f)\,\mathrm{Tr}[J^\mu G^R J^\nu G^A]\nonumber\\
+   &\quad+f(\omega)\,\mathrm{Tr}\Bigl[
+       J^\mu(\partial_\omega G^R)J^\nu G^R
+       +J^\mu G^A J^\nu(\partial_\omega G^A)\Bigr].
+       \label{dc_linear_term}
+\end{align}
+$C_0^{\mu\nu}$の積分が残ると$1/\Omega$の項が現れ、$\Omega\rightarrow0$極限で発散してしまう。
+これが消えることを、Bloch Hamiltonianの表示で確認しよう。
+固定した軌道基底で
+$J^\mu(k)=q\partial_{k_\mu}K(k)$、
+$J^{\mu\nu}(k)=q^2\partial_{k_\mu}\partial_{k_\nu}K(k)$である。
+化学ポテンシャルは波数に依存しないので、$K(k)$と$H(k)$の波数微分は同じである。
+さらに逆行列の微分から
+\begin{align}
+  q\partial_{k_\nu}G^{R/A}(k,\omega)
+    =G^{R/A}(k,\omega)J^\nu(k)G^{R/A}(k,\omega)
+\end{align}
+となる。$\mathrm{tr}$を各$k$での軌道添字のトレースと書くと、
+式(\ref{dc_constant_term})は
+\begin{align}
+  C_0^{\mu\nu}(\omega)
+   &=qf(\omega)\sum_k\partial_{k_\nu}
+      \mathrm{tr}\Bigl[J^\mu(k)
+          \bigl(G^R(k,\omega)-G^A(k,\omega)\bigr)\Bigr]=0.
+\end{align}
+最後の等式では、熱力学極限で波数和をBrillouin zoneの積分に置き換え、
+周期性により境界項が消えることを用いた。
+このように、反磁性項と電流の二点相関から来る項を合わせると、
+$\Omega$に依存しない項が打ち消し合う。
+
+よって有限に残るDC伝導度は、式(\ref{dc_linear_term})から
+\begin{align}
+  \sigma_{\mathrm{DC}}^{\mu\nu}
+   &\coloneqq\lim_{\Omega\rightarrow0}\sigma^{\mu\nu}(\Omega,\Omega)
+     =-\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}\,C_1^{\mu\nu}(\omega).
+\end{align}
+ここで$G^A=(G^R)^\dagger$、$(J^\mu)^\dagger=J^\mu$とトレースの巡回性より
+\begin{align}
+  \Bigl(\mathrm{Tr}[J^\mu(\partial_\omega G^R)J^\nu G^R]\Bigr)^*
+    &=\mathrm{Tr}[J^\mu G^A J^\nu(\partial_\omega G^A)],\\
+  \Bigl(\mathrm{Tr}[J^\mu G^R J^\nu G^A]\Bigr)^*
+    &=\mathrm{Tr}[J^\mu G^R J^\nu G^A]
+\end{align}
+が成立する。したがって最終的に
+\begin{align}
+  \sigma_{\mathrm{DC}}^{\mu\nu}
+   =\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
+      \Bigl\{&
+       \bigl(-\partial_\omega f(\omega)\bigr)
+       \mathrm{Re}\,\mathrm{Tr}[J^\mu G^R J^\nu G^A]\nonumber\\
+       &-2f(\omega)\,\mathrm{Re}\,\mathrm{Tr}
+           [J^\mu(\partial_\omega G^R)J^\nu G^R]\Bigr\}
+       \label{dc_conductivity_final}
+\end{align}
+を得る。
+後に使うので他の表記の仕方として、第一項を$\omega$の部分積分で
+$f(\omega)\mathrm{Tr}[J^\mu G^R J^\nu G^A]$の境界項が消えることを用いると、
+\begin{align}
+  \sigma_{\mathrm{DC}}^{\mu\nu}
+   =-2\int_{-\infty}^{\infty}d\omega f(\omega)\,
+      \mathrm{ImTr}\Bigl[
+       &J^\mu(\partial_\omega G^R)J^\nu A(\omega)\Bigr].
+       \label{dc_conductivity_derivative}
+\end{align}
+とも書ける。
 \subsection{伝導度に現れる量子幾何}
+さて最後に離散並進対称性のある系(結晶)における伝導度を見ていこう。
+
+ここでは相互作用のない系を考え、一粒子状態を波数$k$とband-index $m$で指定する。また、簡単のため縮退はないと仮定する。
+前節で求めた式(\ref{dc_conductivity_final})を用い、有限温度でDC極限を取った後に、$\eta$を小さくするclean limitを考えよう。
+
+\subsubsection{波数とバンドの添字による表示}
+まず、これまで$\psi_\alpha$と書いていた場をバンド基底へ変換し、
+一粒子添字を$\alpha=(k,m)$に対応させて$\psi_{km}$と書く。
+周期状態$\ket{u_m(k)}$とエネルギーを
+\begin{align}
+  H(k)\ket{u_m(k)}&=\varepsilon_m(k)\ket{u_m(k)},\\
+  K(k)\ket{u_m(k)}&=\xi_m(k)\ket{u_m(k)},
+  \qquad \xi_m(k)=\varepsilon_m(k)-\mu
+\end{align}
+とする。$H(k)$は前に導入した固定した軌道基底でのBloch Hamiltonianであり、
+$\ket{u_m(k)}$はその固有状態である。
+一様な電場との結合は波数を保存するので、電流の行列要素は
+\begin{align}
+  J^\mu_{(k,m),(k',n)}
+   &=\delta_{kk'}J^\mu_{mn}(k),\\
+  J^\mu_{mn}(k)
+   &=q\bra{u_m(k)}\partial_{k_\mu}H(k)\ket{u_n(k)}
+\end{align}
+と書ける。以下では簡単のため$\partial_\mu=\partial_{k_\mu}$と略記する。
+$\mu$は微分の添字として用いる場合には空間方向を表す。
+
+波数とバンドによらない幅$\eta>0$を導入すると、
+グリーン関数とスペクトル関数はこの基底で対角になり、
+\begin{align}
+  G^{R/A}_{(k,m),(k',n)}(\omega)
+   &=\delta_{kk'}\delta_{mn}G_m^{R/A}(k,\omega),\\
+  G_m^{R/A}(k,\omega)&=\frac{1}{\omega-\xi_m(k)\pm i\eta},\\
+  A_m(k,\omega)
+   &=\frac{G_m^A-G_m^R}{2\pi i}
+     =\frac{\eta}{\pi[(\omega-\xi_m(k))^2+\eta^2]}
+\end{align}
+となる。$\Omega\rightarrow0$は$\eta$を有限に保って既に取ってある。
+この後のclean limitは、有限温度$T>0$とバンド間隔を保ったまま
+$\eta\rightarrow0$とする極限である。
+
+$P_{mn}^{\mu\nu}(k)=J^\mu_{mn}(k)J^\nu_{nm}(k)$とおくと、
+式(\ref{dc_conductivity_final})のトレースを展開して
+\begin{align}
+  \sigma_{\mathrm{DC}}^{\mu\nu}
+   =\sum_{k,m,n}\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
+     \Bigl\{&
+     [-\partial_\omega f]\,
+       \mathrm{Re}[P_{mn}^{\mu\nu}G_n^R G_m^A]\nonumber\\
+       &-2f\,\mathrm{Re}
+        [P_{mn}^{\mu\nu}(\partial_\omega G_n^R)G_m^R]\Bigr\}.
+       \label{geometry_band_dc}
+\end{align}
+ここで右辺の$k,\omega$の依存性は略記した。
+$m=n$がバンド内の寄与、$m\ne n$がバンド間の寄与である。
+また電流演算子のHermite性から
+$P_{mn}^{\nu\mu}=(P_{mn}^{\mu\nu})^*$が成立する。
+
+\subsubsection{対称成分とバンド内のDrude伝導}
+DC伝導度を空間添字の対称成分と反対称成分に分け、
+\begin{align}
+  \sigma_{\mathrm S}^{\mu\nu}
+   &=\frac{\sigma_{\mathrm{DC}}^{\mu\nu}
+           +\sigma_{\mathrm{DC}}^{\nu\mu}}{2},\qquad
+  \sigma_{\mathrm A}^{\mu\nu}
+   =\frac{\sigma_{\mathrm{DC}}^{\mu\nu}
+           -\sigma_{\mathrm{DC}}^{\nu\mu}}{2}
+\end{align}
+と書く。まず対称成分を計算しよう。
+トレースの巡回性から
+\begin{align}
+  &\mathrm{Tr}[J^\mu(\partial_\omega G^R)J^\nu G^R]
+   +\mathrm{Tr}[J^\nu(\partial_\omega G^R)J^\mu G^R]\nonumber\\
+  &\qquad=\partial_\omega\mathrm{Tr}[J^\mu G^R J^\nu G^R]
+\end{align}
+である。これを式(\ref{dc_conductivity_final})に用い、
+$f$を含む項を$\omega$について部分積分すると
+\begin{align}
+  \sigma_{\mathrm S}^{\mu\nu}
+   &=\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
+       [-\partial_\omega f]\,
+       \mathrm{Re}\,\mathrm{Tr}\Bigl[
+        \frac{J^\mu G^R J^\nu G^A+J^\nu G^R J^\mu G^A}{2}
+        -J^\mu G^R J^\nu G^R\Bigr]\nonumber\\
+   &=-\int_{-\infty}^{\infty}\frac{d\omega}{4\pi}
+       [-\partial_\omega f]\,
+       \mathrm{Tr}[J^\mu(G^R-G^A)J^\nu(G^R-G^A)]\nonumber\\
+   &=\pi\int_{-\infty}^{\infty}d\omega\,[-\partial_\omega f]\,
+       \mathrm{Tr}[J^\mu A(\omega)J^\nu A(\omega)]\nonumber\\
+   &=\pi\sum_{k,m,n}\mathrm{Re}\,P_{mn}^{\mu\nu}(k)
+       \int_{-\infty}^{\infty}d\omega\,[-\partial_\omega f]\,
+            A_m(k,\omega)A_n(k,\omega).
+       \label{geometry_symmetric_dc}
+\end{align}
+二行目では$G^A=(G^R)^\dagger$も用いた。
+最後の行の実部は、$m,n$を入れ替えた項を合わせることで得られる。
+特に$\mu=\nu$では$P_{mn}^{\mu\mu}=|J^\mu_{mn}|^2$なので、
+各項が非負であり、縦伝導度が非負であることも確認できる。
+
+バンド内項の電流行列要素は、固有値方程式を微分することで
+\begin{align}
+  J^\mu_{mm}(k)=q\,\partial_\mu\varepsilon_m(k)
+\end{align}
+と求まる。よって式(\ref{geometry_symmetric_dc})の$m=n$の項は
+\begin{align}
+  \sigma_{\mathrm{intra}}^{\mu\nu}
+   =\pi q^2\sum_{k,m}
+       (\partial_\mu\varepsilon_m)(\partial_\nu\varepsilon_m)
+       \int_{-\infty}^{\infty}d\omega\,[-\partial_\omega f]\,A_m^2.
+\end{align}
+ここで$A_m^2$の積分を計算すると、
+\begin{align}
+  \int_{-\infty}^{\infty}d\omega\,A_m(k,\omega)^2
+   &=\frac{\eta^2}{\pi^2}\int_{-\infty}^{\infty}
+        \frac{dx}{(x^2+\eta^2)^2}
+     =\frac{1}{2\pi\eta}
+\end{align}
+である。$\eta\ll T$であれば$-\partial_\omega f$は幅$\eta$の範囲で
+ほぼ一定とみなせるので、clean limitでの主要項は
+\begin{align}
+  \sigma_{\mathrm{intra}}^{\mu\nu}
+   &\simeq q^2\tau\sum_{k,m}
+       [-f'(\xi_m)](\partial_\mu\varepsilon_m)
+                       (\partial_\nu\varepsilon_m),
+  \qquad \tau=\frac{1}{2\eta}.
+  \label{geometry_drude_dc}
+\end{align}
+これがDrude伝導に対応する。ここで$\eta$は一粒子グリーン関数の幅であり、
+この計算ではDC伝導度に現れる緩和時間は$1/(2\eta)$となる。
+低温では$-f'(\xi_m)$が$\xi_m=0$付近に集中するため、
+Fermi面付近のバンド速度が伝導度を決める。
+$\eta$をゼロに近づけると、この寄与は金属で$1/\eta$に比例して大きくなる。
+積分する前に$A_m$をデルタ関数に置き換えると$A_m^2$の扱いに困るので、
+ここでは有限の幅で積分してから極限を取った。
+
+\subsubsection{バンド間電流と量子幾何テンソル}
+次に$m\ne n$の電流行列要素を考える。
+固有値方程式を$k_\mu$で微分し、左から$\bra{u_m}$をかけると
+\begin{align}
+  \bra{u_m}\partial_\mu H\ket{u_n}
+   &=(\partial_\mu\varepsilon_n)\delta_{mn}
+       +(\varepsilon_n-\varepsilon_m)\braket{u_m}{\partial_\mu u_n}
+\end{align}
+となる。また$\partial_\mu\braket{u_m}{u_n}=0$より、
+$m\ne n$では
+\begin{align}
+  J^\mu_{mn}
+   &=q(\varepsilon_n-\varepsilon_m)\braket{u_m}{\partial_\mu u_n}
+     =q(\varepsilon_m-\varepsilon_n)\braket{\partial_\mu u_m}{u_n}.
+\end{align}
+ここで
+\begin{align}
+  Q_{mn}^{\mu\nu}(k)
+   &=\braket{\partial_\mu u_m}{u_n}
+       \braket{u_n}{\partial_\nu u_m},\qquad m\ne n
+\end{align}
+を導入すると、
+\begin{align}
+  P_{mn}^{\mu\nu}
+   &=q^2(\varepsilon_m-\varepsilon_n)^2Q_{mn}^{\mu\nu}.
+   \label{geometry_current_product}
+\end{align}
+電流のバンド間行列要素の積に、固有状態の波数微分からなる量が現れた。
+
+遷移先$n$について和を取ると、完全性$\sum_n\ket{u_n}\bra{u_n}=\hat 1$より
+\begin{align}
+  Q_m^{\mu\nu}(k)
+   &\coloneqq\sum_{n\ne m}Q_{mn}^{\mu\nu}(k)\nonumber\\
+   &=\bra{\partial_\mu u_m}
+       (\hat 1-\ket{u_m}\bra{u_m})
+       \ket{\partial_\nu u_m}.
+       \label{geometry_qgt}
+\end{align}
+これを量子幾何テンソルと呼ぶ。
+$(Q_m^{\mu\nu})^*=Q_m^{\nu\mu}$なので、
+実部は対称テンソル、虚部は反対称テンソルである。
+それぞれを
+\begin{align}
+  g_m^{\mu\nu}&=\mathrm{Re}\,Q_m^{\mu\nu},\qquad
+  \mathcal F_m^{\mu\nu}=-2\,\mathrm{Im}\,Q_m^{\mu\nu}
+  \label{geometry_metric_curvature}
+\end{align}
+と定義する。$g_m^{\mu\nu}$が量子計量、$\mathcal F_m^{\mu\nu}$がBerry曲率である。
+Berry接続を$\mathcal A_m^\mu=i\braket{u_m}{\partial_\mu u_m}$とすると
+\begin{align}
+  \partial_\mu\mathcal A_m^\nu-\partial_\nu\mathcal A_m^\mu
+    &=i\Bigl(\braket{\partial_\mu u_m}{\partial_\nu u_m}
+             -\braket{\partial_\nu u_m}{\partial_\mu u_m}\Bigr)
+     =\mathcal F_m^{\mu\nu}
+\end{align}
+となり、上の符号と一致する。
+
+量子計量の意味も確認しておこう。
+近い波数の固有状態の重なりを展開すると、
+\begin{align}
+  |\braket{u_m(k)}{u_m(k+dk)}|^2
+    =1-g_m^{\mu\nu}(k)\,dk_\mu dk_\nu+\mathcal O(|dk|^3)
+\end{align}
+である。すなわち量子計量は、波数を少し動かしたときに
+状態の重なりがどれだけ小さくなるかを測っている。
+$\ket{u_m(k)}\rightarrow e^{i\theta_m(k)}\ket{u_m(k)}$と位相を変えても、
+式(\ref{geometry_qgt})の射影演算子が固有状態自身に沿った成分を除くため、
+$Q_m^{\mu\nu}$、量子計量、Berry曲率は変わらない。
+
+\subsubsection{対称なバンド間応答に現れる量子計量}
+式(\ref{geometry_symmetric_dc})の$m\ne n$の部分に
+式(\ref{geometry_current_product})を代入すると
+\begin{align}
+  \sigma_{\mathrm{inter,S}}^{\mu\nu}
+   =\pi q^2\sum_{k,m\ne n}
+      (\varepsilon_m-\varepsilon_n)^2\mathrm{Re}\,Q_{mn}^{\mu\nu}
+      \int_{-\infty}^{\infty}d\omega\,[-f'(\omega)]\,A_m A_n.
+      \label{geometry_metric_dc}
+\end{align}
+この式から、対称なバンド間伝導度は、
+固有状態の変化を表す量子計量のバンド別の成分で重み付けされることが分かる。
+有限の幅があると、異なるエネルギーに中心を持つ二つのスペクトル関数が
+重なるため、DCでもこの寄与が生じる。
+
+clean limitでどうなるかを調べよう。
+$\Delta_{mn}=\varepsilon_m-\varepsilon_n=\xi_m-\xi_n$とおき、
+$\eta\ll T,|\Delta_{mn}|$とする。
+$\omega\simeq\xi_m$では
+$A_n\simeq\eta/(\pi\Delta_{mn}^2)$であり、
+$\omega\simeq\xi_n$にも同様の寄与がある。
+二つのピークの近傍を合わせると
+\begin{align}
+  \int_{-\infty}^{\infty}d\omega\,[-f'(\omega)]\,A_m A_n
+   =\frac{\eta}{\pi\Delta_{mn}^2}
+      \Bigl[-f'(\xi_m)-f'(\xi_n)\Bigr]+o(\eta)
+\end{align}
+となる。したがって
+\begin{align}
+  \sigma_{\mathrm{inter,S}}^{\mu\nu}
+   &=q^2\eta\sum_{k,m\ne n}
+       \Bigl[-f'(\xi_m)-f'(\xi_n)\Bigr]\mathrm{Re}\,Q_{mn}^{\mu\nu}
+       +o(\eta)\nonumber\\
+   &=2q^2\eta\sum_{k,m}[-f'(\xi_m)]\,g_m^{\mu\nu}(k)+o(\eta).
+       \label{geometry_metric_clean}
+\end{align}
+最後の行では$\mathrm{Re}\,Q_{nm}^{\mu\nu}
+=\mathrm{Re}\,Q_{mn}^{\mu\nu}$と、式(\ref{geometry_qgt})を用いた。
+この仮定の下では、対称なバンド間DC応答は$\eta\rightarrow0$で消える。
+バンド内項が$1/\eta$に比例するのに対し、
+この項の主要部分は$\eta$に比例する。
+ここでは$T>0$を保って極限を取っている。
+バンド交差がある場合や$T\rightarrow0$を先に取る場合は、
+二つのピークを分けた上の近似の適用範囲を改めて確認する必要がある。
+
+\subsubsection{反対称な応答とBerry曲率}
+最後に反対称成分を計算する。
+式(\ref{dc_conductivity_final})で第一項を部分積分すると、
+$X^{\mu\nu}(\omega)=\mathrm{Tr}
+[J^\mu(\partial_\omega G^R)J^\nu A(\omega)]$として
+\begin{align}
+  \sigma_{\mathrm{DC}}^{\mu\nu}
+   &=i\int_{-\infty}^{\infty}d\omega\,f(\omega)
+       \bigl[X^{\mu\nu}(\omega)-(X^{\mu\nu}(\omega))^*\bigr]\nonumber\\
+   &=-2\int_{-\infty}^{\infty}d\omega\,f(\omega)\,
+       \mathrm{Im}\,\mathrm{Tr}
+       [J^\mu(\partial_\omega G^R)J^\nu A(\omega)].
+       \label{geometry_dc_imaginary}
+\end{align}
+ここで$G^R-G^A=-2\pi iA$を用いた。
+バンド基底では
+\begin{align}
+  \sigma_{\mathrm{DC}}^{\mu\nu}
+   =-2\sum_{k,m,n}\int_{-\infty}^{\infty}d\omega\,f(\omega)A_m\,
+        \mathrm{Im}[P_{mn}^{\mu\nu}\partial_\omega G_n^R].
+\end{align}
+$\mu,\nu$を入れ替えると$P_{mn}^{\mu\nu}$が複素共役になるので、
+反対称成分は
+\begin{align}
+  \sigma_{\mathrm A}^{\mu\nu}
+   &=-2\sum_{k,m\ne n}\mathrm{Im}\,P_{mn}^{\mu\nu}
+      \int_{-\infty}^{\infty}d\omega\,f(\omega)A_m
+          \,\mathrm{Re}[\partial_\omega G_n^R].
+          \label{geometry_hall_finite_eta}
+\end{align}
+$m=n$の項は$P_{mm}^{\mu\nu}
+=q^2(\partial_\mu\varepsilon_m)(\partial_\nu\varepsilon_m)$が実数なので消える。
+
+バンド間隔を有限に保って$\eta\rightarrow0$とすると、
+$A_m(\omega)\rightarrow\delta(\omega-\xi_m)$であり、
+異なるバンド$n$については
+\begin{align}
+  \left.\mathrm{Re}[\partial_\omega G_n^R]\right|_{\omega=\xi_m}
+   \longrightarrow-\frac{1}{(\xi_m-\xi_n)^2}.
+\end{align}
+よって式(\ref{geometry_hall_finite_eta})のエネルギー積分を評価すると
+\begin{align}
+  \lim_{\eta\rightarrow0}\sigma_{\mathrm A}^{\mu\nu}
+   &=2\sum_{k,m\ne n}f(\xi_m)
+       \frac{\mathrm{Im}\,P_{mn}^{\mu\nu}}{(\varepsilon_m-\varepsilon_n)^2}
+       \nonumber\\
+   &=2q^2\sum_{k,m}f(\xi_m)\,\mathrm{Im}\,Q_m^{\mu\nu}(k)\nonumber\\
+   &=-q^2\sum_{k,m}f(\xi_m)\,\mathcal F_m^{\mu\nu}(k).
+       \label{geometry_intrinsic_hall}
+\end{align}
+これが内因性の異常Hall伝導度である。
+例えば$xy$成分では、$y$方向の電場に対する$x$方向の電流を表す。
+この寄与は$\eta$がゼロでも有限に残り、
+占有された状態のBerry曲率によって決まる。
+
+以上の波数和は前節と同じ規格化で書いた。
+体積$V$で割って電流密度に対する伝導度を定義する場合は、
+全ての式で$\sum_k$を$\sum_k/V$とし、
+熱力学極限で$\sum_k/V\rightarrow
+\int_{\mathrm{BZ}}d^dk/(2\pi)^d$と置き換える。
 
 \end{document}
