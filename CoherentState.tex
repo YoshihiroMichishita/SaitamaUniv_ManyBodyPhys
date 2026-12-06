@@ -716,21 +716,14 @@ Hamiltonianの表現も見ておこう。すなわち、
 また、電場に対する応答関数$\sigma^{\mu\nu}(\Omega, \Omega)$を求めたければ、$E(\Omega) = i\Omega A(\Omega)$より$\sigma^{\mu\nu}(\Omega, \Omega) = K^{\mu\nu}(\Omega, \Omega)/i\Omega$より
 \begin{align}
   \sigma^{\mu\nu}(\Omega, \Omega)\simeq &-\frac{1}{i\Omega}\Bigl[\bigr\{\int_{-\infty}^{\infty} d\omega J^{\mu\nu}_{\alpha\beta}A_{\beta\alpha}(\omega) + \int_{-\infty}^{\infty} d\omega J^{\mu}_{\alpha\beta}G^R_{\beta\gamma}(\omega + \Omega)J^{\nu}_{\gamma\delta}A_{\delta\alpha}(\omega)\nonumber\\
-  & \quad \quad \quad + \int_{-\infty}^{\infty} d\omega J^{\mu}_{\alpha\beta}A_{\beta\gamma}(\omega)J^{\nu}_{\gamma\delta}G^A_{\delta\alpha}(\omega-\Omega)\bigl\}f(\omega)\Bigr]
+  & \quad \quad \quad + \int_{-\infty}^{\infty} d\omega J^{\mu}_{\alpha\beta}A_{\beta\gamma}(\omega)J^{\nu}_{\gamma\delta}G^A_{\delta\alpha}(\omega-\Omega)\bigl\}f(\omega)\Bigr]\label{optical_Green}
 \end{align}
 
 \subsubsection{DC極限の電場伝導度}
 ここまでで求めた伝導度のDC極限$\Omega\rightarrow0$を考えよう。
-式を見やすくするために、これまでの一粒子添字の縮約を$\mathrm{Tr}$で書く。
-すなわち例えば$\mathrm{Tr}[J^\mu G^R J^\nu G^A]
-=J^\mu_{\alpha\beta}G^R_{\beta\gamma}
- J^\nu_{\gamma\delta}G^A_{\delta\alpha}$であり、
-並進対称性のある系では波数和もこの$\mathrm{Tr}$に含む。
-スペクトル関数の行列表示
-\begin{align}
-  A(\omega)=\frac{G^A(\omega)-G^R(\omega)}{2\pi i}
-\end{align}
-を直前の伝導度に代入すると、
+視認性のために、これまでのindexの縮約を$\mathrm{Tr}$に書き直しておく。\footnote{Bloch--de Dominicisを使う際には添字の方がやりやすい(というかこれじゃないとできない)が、1体のグリーン関数の積に直した後ではTrの方が便利である。}
+並進対称性のある系では波数和もこの$\mathrm{Tr}$に含む事にする。
+スペクトル関数の行列表示$A(\omega)=(G^A-G^R)/2\pi i$を直前の伝導度に代入して
 \begin{align}
   &\sigma^{\mu\nu}(\Omega,\Omega)\nonumber\\
   &=-\frac{1}{\Omega}\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
@@ -748,13 +741,9 @@ Hamiltonianの表現も見ておこう。すなわち、
   &=\int_{-\infty}^{\infty} d\omega\,[f(\omega)-f(\omega+\Omega)]\,
       \mathrm{Tr}\Bigl[J^\mu G^R(\omega+\Omega)J^\nu G^A(\omega)\Bigr]
 \end{align}
-とまとめられる。したがって
+とまとめられる。ここで、今DC極限$\Omega\rightarrow0$に興味があるので、$\Omega$について２次以上の寄与は消えるので無視して、
 \begin{align}
-  G^{R/A}(\omega\pm\Omega)
-     &=G^{R/A}(\omega)\pm\Omega\partial_\omega G^{R/A}(\omega)
-        +\mathcal O(\Omega^2),\\
-  f(\omega+\Omega)-f(\omega)
-     &=\Omega\partial_\omega f(\omega)+\mathcal O(\Omega^2)
+  G^{R/A}(\omega\pm\Omega)\simeq G^{R/A}(\omega)\pm\Omega\partial_\omega G^{R/A}(\omega), \quad f(\omega+\Omega)-f(\omega)\simeq\Omega\partial_\omega f(\omega),
 \end{align}
 を用いると、以降$G^{R/A}=G^{R/A}(\omega)$として、式(\ref{dc_conductivity_start})は
 \begin{align}
@@ -775,7 +764,7 @@ Hamiltonianの表現も見ておこう。すなわち、
        \label{dc_linear_term}
 \end{align}
 $C_0^{\mu\nu}$の積分が残ると$1/\Omega$の項が現れ、$\Omega\rightarrow0$極限で発散してしまう。
-これが消えることを、Bloch Hamiltonianの表示で確認しよう。
+が、これが消えることを、Bloch Hamiltonianの表示で確認しよう。
 固定した軌道基底で
 $J^\mu(k)=q\partial_{k_\mu}K(k)$、
 $J^{\mu\nu}(k)=q^2\partial_{k_\mu}\partial_{k_\nu}K(k)$である。
@@ -811,20 +800,19 @@ $\Omega$に依存しない項が打ち消し合う。
   \Bigl(\mathrm{Tr}[J^\mu G^R J^\nu G^A]\Bigr)^*
     &=\mathrm{Tr}[J^\mu G^R J^\nu G^A]
 \end{align}
-が成立する。したがって最終的に
+であるから、
 \begin{align}
   \sigma_{\mathrm{DC}}^{\mu\nu}
    =\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
-      \Bigl\{&
+      \Bigl\{
        \bigl(-\partial_\omega f(\omega)\bigr)
-       \mathrm{Re}\,\mathrm{Tr}[J^\mu G^R J^\nu G^A]\nonumber\\
-       &-2f(\omega)\,\mathrm{Re}\,\mathrm{Tr}
+       \mathrm{Re}\,\mathrm{Tr}[J^\mu G^R J^\nu G^A]-2f(\omega)\,\mathrm{Re}\,\mathrm{Tr}
            [J^\mu(\partial_\omega G^R)J^\nu G^R]\Bigr\}
        \label{dc_conductivity_final}
 \end{align}
 を得る。
-後に使うので他の表記の仕方として、第一項を$\omega$の部分積分で
-$f(\omega)\mathrm{Tr}[J^\mu G^R J^\nu G^A]$の境界項が消えることを用いると、
+後に使うので他の表記の仕方として、第一項を$\omega$について部分積分すると
+$\left.f(\omega)\mathrm{Tr}[J^\mu G^R J^\nu G^A]\right|_{-\infty}^{\infty}$の境界項が消えるので、
 \begin{align}
   \sigma_{\mathrm{DC}}^{\mu\nu}
    =-2\int_{-\infty}^{\infty}d\omega f(\omega)\,
@@ -860,21 +848,18 @@ $\ket{u_m(k)}$はその固有状態である。
 と書ける。以下では簡単のため$\partial_\mu=\partial_{k_\mu}$と略記する。
 
 波数とバンドによらない散逸$\eta>0$を導入し\footnote{授業では触れていないが、自己エネルギーを近似して導入したものだと思って良い。}、遅延/先進グリーン関数の分母の$\pm i0$の代わりに$\pm i\eta$とすると、
-グリーン関数とスペクトル関数はbloch Hamiltonianと同じ固有ベクトルを持つので、
+グリーン関数とスペクトル関数はBloch Hamiltonianと同じ固有ベクトルを持つので、
 \begin{align}
   G^{R/A}_{(k,m),(k',n)}(\omega)
-   &=\delta_{kk'}\delta_{mn}G_m^{R/A}(k,\omega),\\
-  G_m^{R/A}(k,\omega)&=\frac{1}{\omega-\xi_m(k)\pm i\eta},\\
+   &=\delta_{kk'}\delta_{mn}G_m^{R/A}(k,\omega), \quad G_m^{R/A}(k,\omega)=\frac{1}{\omega-\xi_m(k)\pm i\eta},\\
   A_m(k,\omega)
    &=\frac{G_m^A-G_m^R}{2\pi i}
      =\frac{\eta}{\pi[(\omega-\xi_m(k))^2+\eta^2]}
 \end{align}
-と書ける。$\Omega\rightarrow0$は$\eta$を有限に保って既に取ってある。
-この後のclean limitは、有限温度$T>0$とバンド間隔を保ったまま
-$\eta\rightarrow0$とする極限である。
+と書ける。
 
 %$P_{mn}^{\mu\nu}(k)=J^\mu_{mn}(k)J^\nu_{nm}(k)$とおくと、
-式(\ref{dc_conductivity_final})のトレースを展開して
+式(\ref{dc_conductivity_final})のトレースをband-indexによる表示に戻すと、
 \begin{align}
   \sigma_{\mathrm{DC}}^{\mu\nu}
    =\sum_{k,m,n}J^\mu_{mn}(k)J^\nu_{nm}(k)\int_{-\infty}^{\infty}\frac{d\omega}{2\pi}
@@ -885,7 +870,7 @@ $\eta\rightarrow0$とする極限である。
        \label{geometry_band_dc}
 \end{align}
 ここで右辺の$k,\omega$の依存性は略記した。
-$m=n$がバンド内の寄与、$m\ne n$がバンド間の寄与である。
+$m=n$がintraband(バンド内)の寄与、$m\ne n$がinterband(バンド間)の寄与である。
 また電流演算子のHermite性から$J^{\mu*}_{mn} = (\bra{u_m(k)}J^{\mu}\ket{u_n(k)})^{\dagger} = J^{\mu}_{nm}$が成立する。
 
 \subsubsection{対称成分とバンド内のDrude伝導}
@@ -898,12 +883,11 @@ DC伝導度を空間添字の対称成分と反対称成分に分け、
    =\frac{\sigma_{\mathrm{DC}}^{\mu\nu}
            -\sigma_{\mathrm{DC}}^{\nu\mu}}{2}
 \end{align}
-と書く。まず対称成分を計算しよう。
+と書く。反対称性分の事をホール伝導度と呼ぶ。まず対称成分を計算していこう。
 トレースの巡回性から
 \begin{align}
   &\mathrm{Tr}[J^\mu(\partial_\omega G^R)J^\nu G^R]
-   +\mathrm{Tr}[J^\nu(\partial_\omega G^R)J^\mu G^R]\nonumber\\
-  &\qquad=\partial_\omega\mathrm{Tr}[J^\mu G^R J^\nu G^R]
+   +\mathrm{Tr}[J^\nu(\partial_\omega G^R)J^\mu G^R]=\partial_\omega\mathrm{Tr}[J^\mu G^R J^\nu G^R]
 \end{align}
 である。これを式(\ref{dc_conductivity_final})に用い、
 $f$を含む項を$\omega$について部分積分すると
@@ -924,10 +908,10 @@ $f$を含む項を$\omega$について部分積分すると
             A_m(k,\omega)A_n(k,\omega).
        \label{geometry_symmetric_dc}
 \end{align}
-二行目では$G^A=(G^R)^\dagger$も用いた。最後の行の実部は、$m,n$を入れ替えた項を合わせることで得られる。
-特に$\mu=\nu$では$|J^\mu_{mn}|^2$なので、各項が非負であり、縦伝導度$\sigma^{\mu\mu}$が非負であることも確認できる。(すなわち$q>0$とすると電場をかけた方向と逆に電流が流れることはない。)
+二行目への式変形にはは$\mathrm{Re}J^{\mu}G^RJ^{\nu}G^R = \mathrm{Re}J^{\mu}G^AJ^{\nu}G^A$を用いた。最後の行の実部は、$m,n$を入れ替えた項を合わせることで得られる。
+特に$\mu=\nu$では$|J^\mu_{mn}|^2$なので、各項が非負であり、縦伝導度$\sigma^{\mu\mu}$が非負であることも確認できる。(すなわち電場をかけた方向と逆に電流が流れることはない。)
 
-バンド内項の電流行列要素は、固有値方程式を微分することで
+intra成分の電流行列要素は、固有値方程式を微分することで
 \begin{align}
   J^\mu_{mm}(k)=q\,\partial_\mu\varepsilon_m(k)
 \end{align}
@@ -943,7 +927,7 @@ $f$を含む項を$\omega$について部分積分すると
   \int_{-\infty}^{\infty}d\omega\,A^2_m(k,\omega)
    &=\frac{\eta^2}{\pi^2}\int_{-\infty}^{\infty}
         \frac{dx}{(x^2+\eta^2)^2}
-     =\frac{1}{2\pi\eta}
+     =\frac{1}{2\pi\eta}\label{A2_test}
 \end{align}
 である。$\eta\ll T$であれば$-\partial_\omega f$は幅$\eta$の範囲で
 ほぼ一定とみなせるので、clean limitでの主要項は
@@ -965,13 +949,17 @@ $\eta$をゼロに近づけると、この寄与は金属で$1/\eta$に比例し
 
 \subsubsection{バンド間電流と量子幾何テンソル}
 次に$m\ne n$の電流行列要素を考える。
-固有値方程式を$k_\mu$で微分し、左から$\bra{u_m}$をかけると
 \begin{align}
-  \bra{u_m}\partial_\mu H\ket{u_n}
+  0 = \p_{\mu}\bigl(\braket{u_m}{u_n}\bigr) = \braket{\p_\mu u_m}{u_n} + \braket{u_m}{\p_\mu u_n} \Rightarrow \braket{\p_\mu u_m}{u_n} = -\braket{u_m}{\p_\mu u_n}
+\end{align}
+より、
+\begin{align}
+  \delta_{mn}\p_\mu\epsilon_n = \p_\mu \bra{u_m}\hat{H}(k)\ket{u_n} &= \bra{u_m}\p_\mu \hat{H}(k)\ket{u_n} + \epsilon_n\braket{\p_\mu u_m}{u_n} + \epsilon_n\braket{u_m}{\p_\mu u_n}\\
+  \Rightarrow \bra{u_m}\partial_\mu H\ket{u_n}
    &=(\partial_\mu\varepsilon_n)\delta_{mn}
        +(\varepsilon_n-\varepsilon_m)\braket{u_m}{\partial_\mu u_n}
 \end{align}
-となる。また$\partial_\mu\braket{u_m}{u_n}=0$より、
+となる。よって
 $m\ne n$では
 \begin{align}
   J^\mu_{mn}
@@ -1108,7 +1096,7 @@ $\mu,\nu$を入れ替えると$P_{mn}^{\mu\nu}$が複素共役になるので、
           \,\mathrm{Re}[\partial_\omega G_n^R].
           \label{geometry_hall_finite_eta}
 \end{align}
-$m=n$の項は$P_{mm}^{\mu\nu}
+$m=n$の項は$J^{\mu}_{mn}J^{\nu}_{nm}
 =q^2(\partial_\mu\varepsilon_m)(\partial_\nu\varepsilon_m)$が実数なので消える。
 
 バンド間隔を有限に保って$\eta\rightarrow0$とすると、
@@ -1122,7 +1110,7 @@ $A_m(\omega)\rightarrow\delta(\omega-\xi_m)$であり、
 \begin{align}
   \lim_{\eta\rightarrow0}\sigma_{\mathrm A}^{\mu\nu}
    &=2\sum_{k,m\ne n}f(\xi_m)
-       \frac{\mathrm{Im}\,P_{mn}^{\mu\nu}}{(\varepsilon_m-\varepsilon_n)^2}
+       \frac{\mathrm{Im}\,J^{\mu}_{mn}J^{\nu}_{nm}}{(\varepsilon_m-\varepsilon_n)^2}
        \nonumber\\
    &=2q^2\sum_{k,m}f(\xi_m)\,\mathrm{Im}\,Q_m^{\mu\nu}(k)\nonumber\\
    &=-q^2\sum_{k,m}f(\xi_m)\,\mathcal F_m^{\mu\nu}(k).
@@ -1139,4 +1127,16 @@ $A_m(\omega)\rightarrow\delta(\omega-\xi_m)$であり、
 熱力学極限で$\sum_k/V\rightarrow
 \int_{\mathrm{BZ}}d^dk/(2\pi)^d$と置き換える。
 
+\begin{mdframed}[linewidth=1pt]
+\textbf{練習問題(9):} 式(\ref{A2_test})を変数変換により示せ。\\
+\textbf{練習問題(10):} $|\ket{\p_{\mu} u_m} \pm i\ket{\p_{\nu} u_m} |^2 \geq 0$を用いて、以下を示せ。
+\begin{eqnarray}
+  g^{\mu\mu}_m + g^{\nu\nu}_m \geq |\mathcal{F}^{\mu\nu}_m|\label{metric_ineq}
+\end{eqnarray}
+\textbf{練習問題(11):} 式(\ref{optical_Green})にband-indexによる記法を適用し、式(\ref{metric_ineq})と組み合わせて、光学伝導度とホール伝導度の間の不等式
+\begin{eqnarray}
+  \int_0^\infty \frac{d\Omega}{\Omega} \frac{\mathrm{Re}\sigma^{xx}(\Omega)+\mathrm{Re}\sigma^{yy}(\Omega)}{2} \geq \frac{\pi}{2}|\sigma^{xy}_{A;DC}|
+\end{eqnarray}
+となる事を示せ。
+\end{mdframed}
 \end{document}
