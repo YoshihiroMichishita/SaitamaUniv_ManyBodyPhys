@@ -605,7 +605,7 @@ $\ket{u_{nk}} = e^{-ik\hat{r}}\ket{\psi_{nk}}$としておくと
 \end{align}
 この周期状態を用いると$H_{mn}(k)$は
 \begin{align}
-  H_{mn}(k) = \bra{\psi_{mk}}\hat{H}\ket{\psi_{nk}} = \bra{u_{mk}}e^{-ik\hat{r}}\hat{H}e^{ik\hat{r}}\ket{u_{nk}} = \bra{u_{mk}}\hat{H}(k)\ket{u_{nk}} 
+  H_{mn}(k) = \bra{\psi_{mk}}\hat{H}\ket{\psi_{nk}} = \bra{u_{mk}}e^{-ik\hat{r}}\hat{H}e^{ik\hat{r}}\ket{u_{nk}} = \bra{u_{mk}}\hat{H}(k)\ket{u_{nk}} \label{bloch_ham}
   %= \bra{u_{mk}}\Bigl(\frac{(\hat{p} + k)^2}{2m} + V(\hat{r})\Bigr)\ket{u_{nk}} 
 \end{align}
 と書ける。($\hat{H}(k) = e^{-ik\hat{r}}\hat{H}e^{ik\hat{r}}$と置いた。)
@@ -995,19 +995,19 @@ $(Q_m^{\mu\nu})^*=Q_m^{\nu\mu}$なので、
 それぞれを
 \begin{align}
   g_m^{\mu\nu}&=\mathrm{Re}\,Q_m^{\mu\nu},\qquad
-  \mathcal F_m^{\mu\nu}=-2\,\mathrm{Im}\,Q_m^{\mu\nu}
+  \Omega_m^{\mu\nu}=-2\,\mathrm{Im}\,Q_m^{\mu\nu}
   \label{geometry_metric_curvature}
 \end{align}
-と定義する。$g_m^{\mu\nu}$が量子計量、$\mathcal F_m^{\mu\nu}$がBerry曲率である。
+と定義する。$g_m^{\mu\nu}$が量子計量、$\Omega_m^{\mu\nu}$がBerry曲率である。
 Berry接続を$\mathcal A_m^\mu=i\braket{u_m}{\partial_\mu u_m}$とすると
 \begin{align}
   \partial_\mu\mathcal A_m^\nu-\partial_\nu\mathcal A_m^\mu
     &=i\Bigl(\braket{\partial_\mu u_m}{\partial_\nu u_m}
              -\braket{\partial_\nu u_m}{\partial_\mu u_m}\Bigr)
-     =\mathcal F_m^{\mu\nu}
+     =\Omega_m^{\mu\nu}
 \end{align}
 となり、上の符号と一致する。\footnote{$\Bigl(\braket{\partial_\mu u_m}{u_m}\braket{u_m}{\partial_\nu u_m}
-             -\braket{\partial_\nu u_m}{u_m}\braket{u_m}{\partial_\mu u_m}\Bigr) = \mathcal A_m^\mu\mathcal A_m^\nu - \mathcal A_m^\nu\mathcal A_m^\mu=0$より、Berry曲率は$\mathcal F_m^{\mu\nu}=-2\,\mathrm{Im}\,Q_m^{\mu\nu}$と書ける。 }
+             -\braket{\partial_\nu u_m}{u_m}\braket{u_m}{\partial_\mu u_m}\Bigr) = \mathcal A_m^\mu\mathcal A_m^\nu - \mathcal A_m^\nu\mathcal A_m^\mu=0$より、Berry曲率は$\Omega_m^{\mu\nu}=-2\,\mathrm{Im}\,Q_m^{\mu\nu}$と書ける。 }
 
 量子計量の意味も確認しておこう。
 近い波数の固有状態の重なりを展開すると、
@@ -1113,7 +1113,7 @@ $A_m(\omega)\rightarrow\delta(\omega-\xi_m)$であり、
        \frac{\mathrm{Im}\,J^{\mu}_{mn}J^{\nu}_{nm}}{(\varepsilon_m-\varepsilon_n)^2}
        \nonumber\\
    &=2q^2\sum_{k,m}f(\xi_m)\,\mathrm{Im}\,Q_m^{\mu\nu}(k)\nonumber\\
-   &=-q^2\sum_{k,m}f(\xi_m)\,\mathcal F_m^{\mu\nu}(k).
+   &=-q^2\sum_{k,m}f(\xi_m)\,\Omega_m^{\mu\nu}(k).
        \label{geometry_intrinsic_hall}
 \end{align}
 これが内因性の異常Hall伝導度である。
@@ -1126,6 +1126,40 @@ $A_m(\omega)\rightarrow\delta(\omega-\xi_m)$であり、
 全ての式で$\sum_k$を$\sum_k/V$とし、
 熱力学極限で$\sum_k/V\rightarrow
 \int_{\mathrm{BZ}}d^dk/(2\pi)^d$と置き換える。
+
+\subsection{対称性の下での振る舞い}
+時間反転 \(\mathcal T\) に対して対称な系と、空間反転と時間反転の積
+\(\mathcal P\mathcal T\) に対して対称な系についてそれぞれDC極限での対称成分・非対称成分が、それぞれどのように振る舞うかを調べる。どちらの対称操作 \(A\) も反ユニタリであり、
+\(A i A^{-1}=-i\)、\(\langle A\phi|A\psi\rangle=\langle\phi|\psi\rangle^*\)
+を満たす。また
+\begin{align}
+  \mathcal T \hat{r}\mathcal T^{-1}&=\hat{r}, \quad \mathcal T \hat{p}\mathcal T^{-1}=-\hat{p}\\
+  \mathcal P \hat{r}\mathcal P^{-1}&=-\hat{r}, \quad \mathcal P \hat{p}\mathcal P^{-1}=-\hat{p}
+\end{align}
+とすると、式(\ref{bloch_ham})より、
+\begin{align}
+  \mathcal T \hat{H}_0(k)\mathcal T^{-1}&=\hat{H}_0(-k),  \quad \mathcal T \hat{J}_0(k)\mathcal T^{-1}=-\hat{J}_0(-k)
+       &&(\mathcal T\text{ 対称}),\\
+  (\mathcal P\mathcal T)\hat{H}_0(k)(\mathcal P\mathcal T)^{-1}&=\hat{H}_0(k), \quad (\mathcal P\mathcal T)\hat{J}_0(k)(\mathcal P\mathcal T)^{-1}=\hat{J}_0(k)
+       &&(\mathcal P\mathcal T\text{ 対称}).
+\end{align}
+と書ける。$\hat{H}_0(k)\ket{u_n(k)} = \epsilon_n(k)\ket{u_n(k)}$に対して、各操作を施すと、固有値は実数より、
+\begin{align}
+  H_0(-k)\mathcal T\ket{u_{n}(k)}&=\epsilon_n(k)\mathcal T\ket{u_{n}(k)},\\
+  H_0(k)\mathcal P\mathcal T\ket{u_{n}(k)}&=\epsilon_n(k)\mathcal P\mathcal T\ket{u_{n}(k)} .
+\end{align}
+$T\ket{u_{n}(k)} = \ket{u_{\bar{n}}(k)}$と書くと \(\epsilon_{\bar n}(-k)=\epsilon_n(k)\)なるバンド$\bar{n}$が存在する。よって
+\begin{align}
+  J^{\mu}_{mn}(k) &= \bra{u_m}\hat{J}^{\mu}\ket{u_n} = \bra{u_m}\mathcal T^{-1}\mathcal T \hat{J}^{\mu}(k)\mathcal T^{-1}\mathcal T\ket{u_n} = -J^{\mu}_{\bar{n}\bar{m}}(-k)&&(\mathcal T\text{ 対称}),\\
+  J^{\mu}_{mn}(k) &= \bra{u_m}(\mathcal P\mathcal T)^{-1}(\mathcal P\mathcal T) \hat{J}^{\mu}(k)(\mathcal P\mathcal T)^{-1}(\mathcal P\mathcal T)\ket{u_n} = J^{\mu}_{nm}(k)&&(\mathcal P \mathcal T\text{ 対称}),
+\end{align}
+であるから、非対称成分を決定するBerry曲率は
+\begin{align}
+  \Omega^{\mu\nu}_m(k) &= -2\mathrm{Im}\Bigl[ \sum_n\frac{\,J^{\mu}_{mn}J^{\nu}_{nm}}{(\epsilon_m-\epsilon_n)^2}\Bigr] = -2\mathrm{Im}\Bigl[\sum_{\bar{n}}\frac{\,J^{\mu}_{\bar{m}\bar{n}}(-k)J^{\nu}_{\bar{n}\bar{m}}(-k)}{(\epsilon_{\bar{m}}(-k)-\epsilon_{\bar{n}}(-k))^2}\Bigr]\nonumber\\
+  & = -\Omega^{\mu\nu}_{\bar{m}}(-k)\qquad(\mathcal T\text{ 対称}),\\
+  \Omega^{\mu\nu}_m(k) &= -\Omega^{\mu\nu}_{m}(k) \qquad(\mathcal P \mathcal T\text{ 対称}),
+\end{align}
+となる。よって、系が時間反転対称性を有している場合は、$k$で積分を行った際に、$k$からのバンド$n$の寄与と$-k$からのバンド$\bar{n}$の寄与が打消しあい、総和はゼロとなる。同様に系が$\mathcal P\mathcal T$対称性を有する場合は、バンド$n$からの各$k$での値がそもそもゼロとなる。
 
 \begin{mdframed}[linewidth=1pt]
 \textbf{練習問題(9):} 式(\ref{A2_test})を変数変換により示せ。\\
